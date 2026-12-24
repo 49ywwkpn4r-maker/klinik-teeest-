@@ -3,62 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Klinik Yaklaşım Testi (Prototip)</title>
+  <title>Meryem için not</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
-    .box { border: 1px solid #ddd; border-radius: 10px; padding: 20px; }
-    label { display: block; margin-top: 14px; font-weight: 600; }
-    input[type="text"], input[type="number"] { width: 100%; padding: 8px; margin-top: 6px; box-sizing: border-box; }
-    button { margin-top: 18px; padding: 10px 16px; cursor: pointer; }
-    .sonuc { margin-top: 20px; background: #f6f7f9; padding: 14px; border-radius: 8px; }
-    .uyari { font-size: 13px; color: #555; }
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 520px; margin: 36px auto; padding: 0 16px; color: #222; line-height: 1.5; }
+    .kart { border: 1px solid #e2e2e2; border-radius: 14px; padding: 20px; }
+    h2 { margin: 0 0 6px; font-size: 20px; }
+    .alt { margin: 0 0 18px; font-size: 13px; color: #666; }
+    label { display: block; margin-top: 12px; font-size: 14px; font-weight: 500; }
+    input { width: 100%; padding: 9px 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 15px; }
+    button { width: 100%; margin-top: 16px; padding: 11px; border: 0; border-radius: 9px; background: #111; color: #fff; font-size: 15px; cursor: pointer; }
+    .cikti { margin-top: 16px; padding: 14px; border-radius: 10px; background: #f4f4f6; font-size: 14px; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2>Klinik Yaklaşım Testi (Eğitsel Prototip)</h2>
-    <p class="uyari">Not: Tanı veya tıbbi reçete yerine geçmez; yalnızca farkındalık ve yönlendirme amaçlıdır.</p>
+  <div class="kart">
+    <h2>Vaka bakış açısı</h2>
+    <p class="alt">Java'daki mantığı tarayıcıya döktüm; eksikleri sen söyle.</p>
 
-    <label>Vaka / Danışan adı veya kodu
-      <input id="ad" type="text" placeholder="Örn: Vaka-01" />
+    <label>Etiket
+      <input id="ad" type="text" placeholder="Örn: akşam notu" />
     </label>
-    <label>1) Sürekli endişe ve bedensel gerginlik (1-5)
+    <label>Kafada dönen endişe & gerginlik (1-5)
       <input id="kaygi" type="number" min="1" max="5" value="3" />
     </label>
-    <label>2) Uykuya dalma / bölünmüş uyku sıklığı (1-5)
+    <label>Uyku düzeninin bozulması (1-5)
       <input id="uyku" type="number" min="1" max="5" value="3" />
     </label>
-    <label>3) Çökkünlük, ilgi kaybı ve enerji düşüklüğü (1-5)
+    <label>İsteksizlik / pilin bitmesi (1-5)
       <input id="duygu" type="number" min="1" max="5" value="3" />
     </label>
-    <label>4) Sosyal ortamlardan veya tetikleyicilerden kaçınma (1-5)
+    <label>İnsanlardan ya da konudan kaçma (1-5)
       <input id="kacinma" type="number" min="1" max="5" value="3" />
     </label>
 
-    <button onclick="hesapla()">Sonucu Göster</button>
-    <div id="sonuc" class="sonuc" style="display:none;"></div>
+    <button onclick="bak()">Bakalım</button>
+    <div id="cikti" class="cikti" style="display:none;"></div>
   </div>
 
   <script>
-    function puan(id) {
-      const v = parseInt(document.getElementById(id).value, 10);
-      return Number.isNaN(v) ? 3 : Math.min(5, Math.max(1, v));
+    function al(id) {
+      const n = parseInt(document.getElementById(id).value, 10);
+      return Number.isNaN(n) ? 3 : Math.min(5, Math.max(1, n));
     }
-    function hesapla() {
-      const ad = document.getElementById("ad").value.trim() || "Anonim Vaka";
-      const kaygi = puan("kaygi"), uyku = puan("uyku"), duygu = puan("duygu"), kacinma = puan("kacinma");
-      const oneriler = [];
-      if (kaygi >= 4) oneriler.push("Bilişsel Davranışçı Terapi (BDT): Felaketleştirme kayıtları, kademeli maruz bırakma ve diyafram solunumu.");
-      if (uyku >= 4) oneriler.push("Uykusuzluk için BDT (CBT-I): Uyku kısıtlama, yatak-uyku eşleştirmesi ve ekran hijyeni.");
-      if (duygu >= 4) oneriler.push("Davranışsal Aktivasyon: Küçük günlük işlevsel hedefler ve değer odaklı planlama.");
-      if (kacinma >= 4) oneriler.push("Kabul ve Kararlılık Terapisi (ACT) / Sosyal Beceriler: Kaçınma döngüsünü fark etme ve küçük adımlı sosyal temas.");
-      if (oneriler.length === 0) oneriler.push("Koruyucu Destek: Psikoeğitim, stres günlüğü ve düzenli öz-bakım takibi.");
-      if (kaygi + uyku + duygu + kacinma >= 16) oneriler.push("Öncelik Notu: Birden fazla alanda yüksek skor var; kapsamlı klinik değerlendirme planlanmalı.");
+    function bak() {
+      const ad = document.getElementById("ad").value.trim() || "Deneme";
+      const k = al("kaygi"), u = al("uyku"), d = al("duygu"), s = al("kacinma");
+      const notlar = [];
+      if (k >= 4) notlar.push("Önce bedeni sakinleştirmek; nefes ve düşünceleri kağıda dökme.");
+      if (u >= 4) notlar.push("Yatak-uyku bağını toparlama, akşam ekranı kısma.");
+      if (d >= 4) notlar.push("Büyük hedef yerine gün içine tek ufak iş koyma.");
+      if (s >= 4) notlar.push("Tamamen kopmadan ufak temas alanları bırakma.");
+      if (!notlar.length) notlar.push("Tablo ağır değil; rutin takibi ve ufak kontrol yeterli.");
+      if (k + u + d + s >= 16) notlar.push("Birkaç yer birden şişmiş, tek tek ayırmak lazım.");
 
-      const el = document.getElementById("sonuc");
-      el.style.display = "block";
-      el.innerHTML = `<strong>${ad}</strong> — Kaygı: ${kaygi}/5 | Uyku: ${uyku}/5 | Duygudurum: ${duygu}/5 | Kaçınma: ${kacinma}/5<ol>` +
-        oneriler.map(o => `<li>${o}</li>`).join("") + "</ol>";
+      const kutu = document.getElementById("cikti");
+      kutu.style.display = "block";
+      kutu.innerHTML = `<strong>${ad}</strong> (${k}/${u}/${d}/${s})<ul>` +
+        notlar.map(x => `<li>${x}</li>`).join("") + "</ul>";
     }
   </script>
 </body>
